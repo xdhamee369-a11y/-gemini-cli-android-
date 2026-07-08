@@ -24,37 +24,91 @@ This repository provides a streamlined setup to install the **Gemini Command Lin
 
 ---
 
-## 🔑 Step 1: Get Your Free API Key
-Before installing, you need a Google AI Studio API key to authorize the CLI.
-1. Navigate to **[Google AI Studio](https://aistudio.google.com/app/apikey)**.
-2. Sign in and tap **Create API key**.
-3. **Copy the key** to your clipboard. You will paste this into Termux later.
+## Phase 1: Installation of Termux
+
+Do **NOT** use the Google Play Store version of Termux, as it is deprecated and will cause package installation failures.
+
+# Complete Guide: Running Free Gemini CLI Agent on Android (Termux)
+
+A comprehensive, zero-friction setup guide to deploy Google's official, free agentic Gemini CLI tool inside Termux on Android devices 
+---
+
+## 🔗 Step 1: Download & Registration Links
+
+Before opening your terminal, download the application and secure your free API key using the official links below:
+
+1. **Termux APK Download Link:**  
+   👉 [Download Latest Termux via F-Droid](https://f-droid.org)  
+   *(Alternative direct link: [Termux GitHub Releases](https://github.com))*
+2. **Free Gemini API Key Link:**  
+   👉 [Get Free API Key on Google AI Studio](https://google.com)
 
 ---
 
-## 🚀 Step 2: One-Click Force Installation
+## 🛠️ Step 2: System Installation Commands
 
-Copy the entire block of code below and paste it directly into your Termux terminal. Press **Enter**. 
-*(This script will automatically update your system, request storage permissions, install Node.js, and force-install the Gemini CLI in one seamless process.)*
+Copy and paste these blocks directly into your Termux app to prepare the Android environment and install the dependencies.
 
+```bash
+# 1. Grant Termux access to your phone's storage
+termux-setup-storage
 
-### 1. Update System Packages
-```
+# 2. Update package repositories and system files
 pkg update && pkg upgrade -y
+
+# 3. Install Node.js, Termux APIs, and C++ compiler tools
+pkg install nodejs-lts termux-api clang binutils build-essential python -y
+
+# 4. Install the Termux-optimized Gemini CLI tool globally
+npm install -g @mmmbuto/gemini-cli-termux
 ```
-### 2.Install Node.js
+
+---
+
+## 🔑 Step 3: Configure Authentication
+
+Link your generated Google AI Studio API key to your Termux shell configuration so it logs in automatically every time.
+
+*Replace `PASTE_YOUR_API_KEY_HERE` with the actual key you copied from Google AI Studio.*
+
+```bash
+# Save your API key permanently to your environment profile
+echo 'export GEMINI_API_KEY="PASTE_YOUR_API_KEY_HERE"' >> ~/.bashrc
+
+# Fix Potential Clipboard conflicts on Android architectures
+echo 'export CLIPBOARDY_FORCE_TERMUX=1' >> ~/.bashrc
+
+# Reload your terminal configuration to apply the changes
+source ~/.bashrc
 ```
-pkg install nodejs -y
-```
-if it prompts you type 
-```
-y
-```
-### 3.Install Gemini CLI Globally
-```
-npm install -g --force gemini-cli
-```
-### 4. Launching the agent
-```
+
+---
+
+## 🚀 Step 4: Launching the Agent
+
+Initialize the interactive terminal environment by typing the following command:
+
+```bash
 gemini
 ```
+
+---
+
+## 🧪 Step 5: Smoke Test Prompt (Verify it Works!)
+
+Once you see the active `gemini >` prompt, type this test prompt exactly as written to check if the agent can read your local files, write new code, and check its own work:
+
+```text
+Create a new file named 'sys_info.py' that prints out the current date and time. Run the script using python, confirm it outputs correctly, and show me the contents. Do it all autonomously.
+```
+
+### Expected Output Behavior:
+* The agent will automatically use tool executions to generate `sys_info.py`.
+* It will execute `python sys_info.py` inside your directory.
+* It will display the raw code along with the system time output directly in the console windows without requiring you to write any code yourself.
+
+---
+
+## 👋 Thank You Note
+
+Thank you for utilizing this workflow repository! If this guide helped you set up an autonomous AI engineer directly on your mobile device, please feel free to fork this project, open an issue for troubleshooting, or leave a star on GitHub. Happy coding!
