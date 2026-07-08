@@ -2,10 +2,10 @@
 
 # 🌌 Gemini CLI on Termux (Android)
 
-![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android)
-![Environment](https://img.shields.io/badge/Environment-Termux-000000?style=for-the-badge&logo=gnu-bash)
-![Runtime](https://img.shields.io/badge/Runtime-Node.js-339933?style=for-the-badge&logo=node.js)
-![License](https://img.shields.io/badge/License-Open_Source-blue?style=for-the-badge)
+![Platform](https://shields.io)
+![Environment](https://shields.io)
+![Runtime](https://shields.io)
+![License](https://shields.io)
 
 **Transform your mobile device into an autonomous AI powerhouse by bringing the immense engineering capabilities of Google's Gemini agent directly to your terminal.**
 
@@ -30,7 +30,7 @@ Before setting up your terminal console, download the proper workspace client an
 
 ### 📦 Applications to Download
 * **Official Termux Terminal Client:**  
-  👉 [Download Latest Termux Client via F-Droid](https://f-droid.org/packages/com.termux/)  
+  👉 [Download Latest Termux Client via F-Droid](https://f-droid.org)  
   *(Do **NOT** use the Google Play Store version; it is deprecated and will break your installation scripts).*
 * **Alternative Direct Asset Package:**  
   👉 [Download via Termux GitHub Releases](https://github.com)
@@ -91,13 +91,26 @@ source ~/.bashrc
 
 ---
 
-## 🚀 Step 4: Launching the Autonomous Agent Loop
+## 🚀 Step 4: Starting and Running the Agent
 
-Initialize the engine shell environment by triggering the root script.
+To activate and continuously run your autonomous agent, choose the execution style that best matches your workflow below:
 
+### Option A: Standard Interactive Session (Recommended)
+Launches the full command center loop where you can chat, execute workflows, and issue system instructions manually.
 ```bash
-# Initialize interactive workspace agent console
 gemini
+```
+
+### Option B: High-Velocity Agent Run Mode (YOLO Mode)
+Bypasses manual prompt approval prompts. The agent will run scripts, debug code errors, and finish its plan fully autonomously until the task is complete.
+```bash
+gemini --yolo
+```
+
+### Option C: Instant Task Execution (Direct Run)
+Pass a task directly to the agent from your standard Termux prompt. It will wake up, execute the agent loop, and shut down when finished.
+```bash
+gemini "Scrape the text contents of index.html and extract all links into a file called links.txt"
 ```
 
 ---
