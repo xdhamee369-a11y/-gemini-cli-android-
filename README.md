@@ -1,44 +1,60 @@
-# 📱 Gemini CLI on Termux (Android)
+<div align="center">
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Platform-Android-brightgreen?style=for-the-badge&logo=android" alt="Android Support" />
-  <img src="https://img.shields.io/badge/Environment-Termux-black?style=for-the-badge&logo=linux" alt="Termux Environment" />
-  <img src="https://img.shields.io/badge/Powered%20By-Google%20AI%20Studio-blue?style=for-the-badge&logo=google" alt="Google AI Studio" />
-</p>
+# 🌌 Gemini CLI on Termux (Android)
 
----
+![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android)
+![Environment](https://img.shields.io/badge/Environment-Termux-000000?style=for-the-badge&logo=gnu-bash)
+![Runtime](https://img.shields.io/badge/Runtime-Node.js-339933?style=for-the-badge&logo=node.js)
+![License](https://img.shields.io/badge/License-Open_Source-blue?style=for-the-badge)
 
-टर्मक्स (Termux) का उपयोग करके सीधे अपने एंड्रॉइड डिवाइस पर जेमिनी सीएलआई (Gemini CLI) को सेटअप और रन करने की एक संपूर्ण, स्टेप-बाय-स्टेप प्रोफेशनल गाइड। इस सेटअप के बाद आप अपने फोन पर ही एक पावरफुल AI एजेंट को स्वायत्त (Autonomous) रूप से चला सकते हैं।
+**Bring the immense power of Google's Gemini AI directly to your mobile terminal.**
 
-## 📋 सिस्टम आवश्यकताएँ (System Requirements)
-
-सर्वोत्तम प्रदर्शन (Smooth Performance) के लिए आपके डिवाइस में निम्नलिखित आवश्यकताएँ होनी चाहिए:
-
-* **रैम (RAM):** 4 GB से 6 GB (ताकि डेटा प्रोसेसिंग के समय रुकावट न आए)
-* **स्टोरेज (Storage):** 2 GB से 4 GB खाली जगह (भविष्य के पैकेज अपडेट्स के लिए)
-* **इंटरनेट:** एक सक्रिय वाई-फाई या मोबाइल डेटा कनेक्शन
+</div>
 
 ---
 
-## 🚀 इंस्टॉलेशन स्टेप्स (Installation Steps)
+## 📖 Overview
+This repository provides a streamlined setup to install the **Gemini Command Line Interface (CLI)** on Android via Termux. Whether you are running generative AI workflows, testing prompt engineering, or outlining creative content scripts on the go, this tool transforms your device into an autonomous AI powerhouse—no browser required.
 
-### स्टेप 1: टर्मक्स इंस्टॉल करें
-सबसे पहले नीचे दिए गए आधिकारिक F-Droid लिंक से टर्मक्स डाउनलोड और इंस्टॉल करें (गूगल प्ले स्टोर वाले वर्जन का उपयोग न करें, क्योंकि वह पुराना हो चुका है):
-👉 [Download Termux via F-Droid](https://f-droid.org/en/packages/com.termux/)
+## 📱 Device Requirements
+* **OS:** Android 7.0 or higher.
+* **Environment:** Termux (Recommended download via [F-Droid](https://f-droid.org/packages/com.termux/)).
+* **Permissions:** Storage access (handled automatically in the setup script).
+* **Root Access:** **Not Required.**
 
-### स्टेप 2: एपीआई कुंजी (API Key) प्राप्त करें
-Gemini CLI को कनेक्ट करने के लिए आपको एक API की (Key) की आवश्यकता होगी। इसे आप गूगल के आधिकारिक स्टूडियो से मुफ्त में जनरेट कर सकते हैं:
-👉 [Get Google AI Studio API Key](https://aistudio.google.com/)
+---
 
-### स्टेप 3: जरूरी कमांड्स रन करें
-अपने टर्मक्स को खोलें और Gemini CLI इंस्टॉल करने के लिए नीचे दिए गए कमांड्स को एक-एक करके चलाएं:
+## 🔑 Step 1: Get Your Free API Key
+Before installing, you need a Google AI Studio API key to authorize the CLI.
+1. Navigate to **[Google AI Studio](https://aistudio.google.com/app/apikey)**.
+2. Sign in and tap **Create API key**.
+3. **Copy the key** to your clipboard. You will paste this into Termux later.
 
-```bash
-# रिपॉजिटरी और पैकेजेस को अपडेट करें
+---
+
+## 🚀 Step 2: One-Click Force Installation
+
+Copy the entire block of code below and paste it directly into your Termux terminal. Press **Enter**. 
+*(This script will automatically update your system, request storage permissions, install Node.js, and force-install the Gemini CLI in one seamless process.)*
+
+
+### 1. Update System Packages
+```
 pkg update && pkg upgrade -y
-
-# नोड जेएस (Node.js) इंस्टॉल करें
+```
+### 2.Install Node.js
+```
 pkg install nodejs -y
-
-# Gemini CLI को ग्लोबल इंस्टॉल करें
-npm install -g gemini-cli
+```
+if it prompts you type 
+```
+y
+```
+### 3.Install Gemini CLI Globally
+```
+npm install -g --force gemini-cli
+```
+### 4. Launching the agent
+```
+gemini
+```
