@@ -7,108 +7,116 @@
 ![Runtime](https://img.shields.io/badge/Runtime-Node.js-339933?style=for-the-badge&logo=node.js)
 ![License](https://img.shields.io/badge/License-Open_Source-blue?style=for-the-badge)
 
-**Bring the immense power of Google's Gemini AI directly to your mobile terminal.**
+**Transform your mobile device into an autonomous AI powerhouse by bringing the immense engineering capabilities of Google's Gemini agent directly to your terminal.**
 
 </div>
 
 ---
 
 ## 📖 Overview
-This repository provides a streamlined setup to install the **Gemini Command Line Interface (CLI)** on Android via Termux. Whether you are running generative AI workflows, testing prompt engineering, or outlining creative content scripts on the go, this tool transforms your device into an autonomous AI powerhouse—no browser required.
+This repository offers a clean, production-grade deployment pipeline to run the **Gemini Command Line Interface (CLI)** natively inside Android environments. By pairing Termux with the Gemini 3-series architecture, you gain access to an autonomous agent capable of exploring directories, modifying code, parsing files, and running live scripts directly from your phone—no web browser or desktop infrastructure required.
 
-## 📱 Device Requirements
+## 📱 System Requirements
 * **OS:** Android 7.0 or higher.
-* **Environment:** Termux (Recommended download via [F-Droid](https://f-droid.org/packages/com.termux/)).
-* **Permissions:** Storage access (handled automatically in the setup script).
+* **Architecture:** Optimized for ARM64 platforms (e.g., MediaTek Dimensity / Snapdragon).
+* **Environment:** Termux Terminal.
 * **Root Access:** **Not Required.**
 
 ---
 
-## Phase 1: Installation of Termux
+## 🔗 Step 1: Secure Prerequisites & Links
 
-Do **NOT** use the Google Play Store version of Termux, as it is deprecated and will cause package installation failures.
+Before setting up your terminal console, download the proper workspace client and configure your development credentials using the official endpoints below:
 
-# Complete Guide: Running Free Gemini CLI Agent on Android (Termux)
+### 📦 Applications to Download
+* **Official Termux Terminal Client:**  
+  👉 [Download Latest Termux Client via F-Droid](https://f-droid.org/packages/com.termux/)  
+  *(Do **NOT** use the Google Play Store version; it is deprecated and will break your installation scripts).*
+* **Alternative Direct Asset Package:**  
+  👉 [Download via Termux GitHub Releases](https://github.com)
 
-A comprehensive, zero-friction setup guide to deploy Google's official, free agentic Gemini CLI tool inside Termux on Android devices 
----
-
-## 🔗 Step 1: Download & Registration Links
-
-Before opening your terminal, download the application and secure your free API key using the official links below:
-
-1. **Termux APK Download Link:**  
-   👉 [Download Latest Termux via F-Droid](https://f-droid.org)  
-   *(Alternative direct link: [Termux GitHub Releases](https://github.com))*
-2. **Free Gemini API Key Link:**  
-   👉 [Get Free API Key on Google AI Studio](https://google.com)
+### 🔑 Authentication Links
+* **Free Gemini Engine Token Access:**  
+  👉 [Generate Free Workspace API Key on Google AI Studio](https://google.com)  
+  *(Provides a generous tier allowing up to 1,000 requests per day for standard testing).*
 
 ---
 
-## 🛠️ Step 2: System Installation Commands
+## 🛠️ Step 2: System Installation Core Commands
 
-Copy and paste these blocks directly into your Termux app to prepare the Android environment and install the dependencies.
+Open your newly installed Termux environment. Copy and execute these commands **one by one** to update the underlying system architecture, download runtimes, and install the optimized core agent platform.
 
 ```bash
-# 1. Grant Termux access to your phone's storage
+# 1. Initialize Android local file storage bridge access (Click 'Allow' on prompt)
 termux-setup-storage
+```
 
-# 2. Update package repositories and system files
+```bash
+# 2. Re-synchronize software mirrors and apply system-wide package upgrades
 pkg update && pkg upgrade -y
+```
 
-# 3. Install Node.js, Termux APIs, and C++ compiler tools
+```bash
+# 3. Deploy long-term support Node.js engine along with necessary native C/C++ compilation suites
 pkg install nodejs-lts termux-api clang binutils build-essential python -y
+```
 
-# 4. Install the Termux-optimized Gemini CLI tool globally
+```bash
+# 4. Globally install the community-maintained, Termux-hardened Gemini CLI agent core
 npm install -g @mmmbuto/gemini-cli-termux
 ```
 
 ---
 
-## 🔑 Step 3: Configure Authentication
+## 🔑 Step 3: Local Environment Authentication Configuration
 
-Link your generated Google AI Studio API key to your Termux shell configuration so it logs in automatically every time.
+Inject your Google AI Studio token into your system shell profile. This step ensures that the agent connects and authenticates silently whenever invoked.
 
-*Replace `PASTE_YOUR_API_KEY_HERE` with the actual key you copied from Google AI Studio.*
+> ⚠️ **Important:** Replace `PASTE_YOUR_ACTUAL_API_KEY_HERE` inside the quotes with the alphanumeric key string generated in Step 1.
 
 ```bash
-# Save your API key permanently to your environment profile
-echo 'export GEMINI_API_KEY="PASTE_YOUR_API_KEY_HERE"' >> ~/.bashrc
+# 1. Map your secret token directly into your personal environment run profile
+echo 'export GEMINI_API_KEY="PASTE_YOUR_ACTUAL_API_KEY_HERE"' >> ~/.bashrc
+```
 
-# Fix Potential Clipboard conflicts on Android architectures
+```bash
+# 2. Inject forced compatibility flag to bypass headless terminal clipboard compilation errors
 echo 'export CLIPBOARDY_FORCE_TERMUX=1' >> ~/.bashrc
+```
 
-# Reload your terminal configuration to apply the changes
+```bash
+# 3. Force reload system configurations to instantiate all newly saved parameters
 source ~/.bashrc
 ```
 
 ---
 
-## 🚀 Step 4: Launching the Agent
+## 🚀 Step 4: Launching the Autonomous Agent Loop
 
-Initialize the interactive terminal environment by typing the following command:
+Initialize the engine shell environment by triggering the root script.
 
 ```bash
+# Initialize interactive workspace agent console
 gemini
 ```
 
 ---
 
-## 🧪 Step 5: Smoke Test Prompt (Verify it Works!)
+## 🧪 Step 5: Sandbox Smoke Test (Verification Blueprint)
 
-Once you see the active `gemini >` prompt, type this test prompt exactly as written to check if the agent can read your local files, write new code, and check its own work:
+Once your console interface drops into the active `gemini >` prompt, paste the following command string to verify the agent's file system traversal, code writing ability, and diagnostic loops:
 
 ```text
 Create a new file named 'sys_info.py' that prints out the current date and time. Run the script using python, confirm it outputs correctly, and show me the contents. Do it all autonomously.
 ```
 
-### Expected Output Behavior:
-* The agent will automatically use tool executions to generate `sys_info.py`.
-* It will execute `python sys_info.py` inside your directory.
-* It will display the raw code along with the system time output directly in the console windows without requiring you to write any code yourself.
+### 📋 Expected Functional Cycle:
+1. **Plan & Write:** The agent spins up a system process to structure a clean `sys_info.py` file.
+2. **Execute:** It natively invokes `python sys_info.py` inside your storage context.
+3. **Verify:** The runtime terminal loops back, prints the raw code inside the chat console, and confirms successful evaluation.
 
 ---
 
 ## 👋 Thank You Note
 
-Thank you for utilizing this workflow repository! If this guide helped you set up an autonomous AI engineer directly on your mobile device, please feel free to fork this project, open an issue for troubleshooting, or leave a star on GitHub. Happy coding!
+Thank you for choosing this deployment workspace repository! If this framework successfully engineered an autonomous coding workspace directly onto your device, feel free to fork this project, submit pull requests for advanced modules, or leave a star on GitHub. Happy building!
